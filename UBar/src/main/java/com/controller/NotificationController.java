@@ -28,8 +28,7 @@ public class NotificationController {
 
     @GetMapping
     public Result<List<Map<String, Object>>> list(@RequestHeader("Authorization") String token) {
-        token = token.replace("Bearer ", "");
-        Long userId = jwtUtil.getUserIdFromToken(token);
+        Long userId = jwtUtil.extractUserId(token);
 
         LambdaQueryWrapper<Notification> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(Notification::getUserId, userId).orderByDesc(Notification::getCreateTime);
@@ -60,8 +59,7 @@ public class NotificationController {
 
     @GetMapping("/unread-count")
     public Result<Integer> unreadCount(@RequestHeader("Authorization") String token) {
-        token = token.replace("Bearer ", "");
-        Long userId = jwtUtil.getUserIdFromToken(token);
+        Long userId = jwtUtil.extractUserId(token);
 
         LambdaQueryWrapper<Notification> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(Notification::getUserId, userId).eq(Notification::getIsRead, 0);
@@ -71,8 +69,7 @@ public class NotificationController {
 
     @PutMapping("/read-all")
     public Result<?> readAll(@RequestHeader("Authorization") String token) {
-        token = token.replace("Bearer ", "");
-        Long userId = jwtUtil.getUserIdFromToken(token);
+        Long userId = jwtUtil.extractUserId(token);
 
         List<Notification> notifications = notificationMapper.selectList(
             new LambdaQueryWrapper<Notification>().eq(Notification::getUserId, userId)

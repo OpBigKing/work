@@ -45,4 +45,22 @@ public class JwtUtil {
             return false;
         }
     }
+
+    /**
+     * 从 Authorization 头提取用户 ID
+     * 消除所有 Controller 中重复的 token.replace("Bearer ", "") 代码
+     * @param authHeader Authorization 请求头的值，可能为 null
+     * @return 用户 ID，解析失败返回 null
+     */
+    public Long extractUserId(String authHeader) {
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            return null;
+        }
+        try {
+            String token = authHeader.replace("Bearer ", "");
+            return getUserIdFromToken(token);
+        } catch (Exception e) {
+            return null;
+        }
+    }
 }

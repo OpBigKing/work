@@ -31,8 +31,7 @@ public class UserController {
     // 获取当前用户信息
     @GetMapping("/info")
     public Result<User> info(@RequestHeader("Authorization") String token) {
-        token = token.replace("Bearer ", "");
-        Long userId = jwtUtil.getUserIdFromToken(token);
+        Long userId = jwtUtil.extractUserId(token);
 
         User user = userMapper.selectById(userId);
         user.setPassword(null);
@@ -54,8 +53,7 @@ public class UserController {
     // 更新用户信息
     @PutMapping("/info")
     public Result<?> updateInfo(@RequestHeader("Authorization") String token, @RequestBody User user) {
-        token = token.replace("Bearer ", "");
-        Long userId = jwtUtil.getUserIdFromToken(token);
+        Long userId = jwtUtil.extractUserId(token);
         
         User existingUser = userMapper.selectById(userId);
         
@@ -101,8 +99,7 @@ public class UserController {
     // 修改密码
     @PutMapping("/password")
     public Result<?> updatePassword(@RequestHeader("Authorization") String token, @RequestBody Map<String, String> params) {
-        token = token.replace("Bearer ", "");
-        Long userId = jwtUtil.getUserIdFromToken(token);
+        Long userId = jwtUtil.extractUserId(token);
         
         String oldPassword = params.get("oldPassword");
         String newPassword = params.get("newPassword");

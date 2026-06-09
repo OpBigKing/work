@@ -27,8 +27,7 @@ public class UploadController {
             return Result.error("文件不能为空");
         }
 
-        token = token.replace("Bearer ", "");
-        Long userId = jwtUtil.getUserIdFromToken(token);
+        Long userId = jwtUtil.extractUserId(token);
 
         String originalFilename = file.getOriginalFilename();
         String suffix = originalFilename.substring(originalFilename.lastIndexOf("."));

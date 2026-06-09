@@ -34,8 +34,7 @@ public class FriendController {
 
     @PostMapping("/apply/{friendId}")
     public Result<?> applyFriend(@PathVariable Long friendId, @RequestHeader("Authorization") String token) {
-        token = token.replace("Bearer ", "");
-        Long userId = jwtUtil.getUserIdFromToken(token);
+        Long userId = jwtUtil.extractUserId(token);
 
         if (userId.equals(friendId)) {
             return Result.error("不能添加自己为好友");
@@ -72,8 +71,7 @@ public class FriendController {
 
     @PostMapping("/handle")
     public Result<?> handleFriend(@RequestBody Map<String, Object> params, @RequestHeader("Authorization") String token) {
-        token = token.replace("Bearer ", "");
-        Long userId = jwtUtil.getUserIdFromToken(token);
+        Long userId = jwtUtil.extractUserId(token);
 
         Long fromUserId = Long.parseLong(params.get("fromUserId").toString());
         Integer action = Integer.parseInt(params.get("action").toString());
@@ -122,8 +120,7 @@ public class FriendController {
 
     @GetMapping("/list")
     public Result<List<Map<String, Object>>> getFriends(@RequestHeader("Authorization") String token) {
-        token = token.replace("Bearer ", "");
-        Long userId = jwtUtil.getUserIdFromToken(token);
+        Long userId = jwtUtil.extractUserId(token);
 
         LambdaQueryWrapper<Friend> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(Friend::getUserId, userId).eq(Friend::getStatus, 1);
@@ -145,8 +142,7 @@ public class FriendController {
 
     @GetMapping("/status/{friendId}")
     public Result<Integer> getFriendStatus(@PathVariable Long friendId, @RequestHeader("Authorization") String token) {
-        token = token.replace("Bearer ", "");
-        Long userId = jwtUtil.getUserIdFromToken(token);
+        Long userId = jwtUtil.extractUserId(token);
 
         LambdaQueryWrapper<Friend> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(Friend::getUserId, userId).eq(Friend::getFriendId, friendId);

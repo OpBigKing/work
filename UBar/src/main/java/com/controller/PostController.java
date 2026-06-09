@@ -158,9 +158,8 @@ public class PostController {
         
         postMapper.insert(post);
         
-        if (token != null && token.startsWith("Bearer ")) {
-            token = token.replace("Bearer ", "");
-            Long userId = jwtUtil.getUserIdFromToken(token);
+        Long userId = jwtUtil.extractUserId(token);
+        if (userId != null) {
             expService.addPostExp(userId);
         }
         
@@ -187,21 +186,17 @@ public class PostController {
     public Result<?> like(@PathVariable Long id, @RequestHeader(value = "Authorization", required = false) String token) {
         Post post = postMapper.selectById(id);
         
+        Long fromUserId = jwtUtil.extractUserId(token);
         boolean isLiked = false;
-        if (token != null && token.startsWith("Bearer ")) {
-            token = token.replace("Bearer ", "");
-            Long fromUserId = jwtUtil.getUserIdFromToken(token);
-            
+        if (fromUserId != null) {
             // 这里可以添加点赞记录逻辑，暂时只做点赞数增加
             post.setLikeCount(post.getLikeCount() + 1);
             isLiked = true;
         }
-        
+
         postMapper.updateById(post);
-        
-        if (isLiked && token != null) {
-            token = token.replace("Bearer ", "");
-            Long fromUserId = jwtUtil.getUserIdFromToken(token);
+
+        if (isLiked) {
             
             expService.addLikeExp(fromUserId);
             

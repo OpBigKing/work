@@ -34,8 +34,7 @@ public class MessageController {
 
     @GetMapping("/list")
     public Result<List<Map<String, Object>>> getConversationList(@RequestHeader("Authorization") String token) {
-        token = token.replace("Bearer ", "");
-        Long userId = jwtUtil.getUserIdFromToken(token);
+        Long userId = jwtUtil.extractUserId(token);
 
         LambdaQueryWrapper<Friend> friendWrapper = new LambdaQueryWrapper<>();
         friendWrapper.eq(Friend::getUserId, userId).eq(Friend::getStatus, 1);
@@ -84,8 +83,7 @@ public class MessageController {
 
     @GetMapping("/chat/{friendId}")
     public Result<List<Map<String, Object>>> getChatMessages(@PathVariable Long friendId, @RequestHeader("Authorization") String token) {
-        token = token.replace("Bearer ", "");
-        Long userId = jwtUtil.getUserIdFromToken(token);
+        Long userId = jwtUtil.extractUserId(token);
 
         LambdaQueryWrapper<Message> wrapper = new LambdaQueryWrapper<>();
         wrapper.and(w -> w.eq(Message::getSenderId, userId).eq(Message::getReceiverId, friendId)
@@ -116,8 +114,7 @@ public class MessageController {
 
     @PostMapping("/send/{friendId}")
     public Result<?> sendMessage(@PathVariable Long friendId, @RequestBody Map<String, String> params, @RequestHeader("Authorization") String token) {
-        token = token.replace("Bearer ", "");
-        Long userId = jwtUtil.getUserIdFromToken(token);
+        Long userId = jwtUtil.extractUserId(token);
 
         String content = params.get("content");
         String image = params.get("image");
@@ -150,8 +147,7 @@ public class MessageController {
 
     @GetMapping("/unread-total")
     public Result<Integer> getTotalUnread(@RequestHeader("Authorization") String token) {
-        token = token.replace("Bearer ", "");
-        Long userId = jwtUtil.getUserIdFromToken(token);
+        Long userId = jwtUtil.extractUserId(token);
 
         Long count = messageMapper.selectCount(
             new LambdaQueryWrapper<Message>().eq(Message::getReceiverId, userId).eq(Message::getIsRead, 0)

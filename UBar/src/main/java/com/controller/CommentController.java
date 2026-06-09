@@ -87,10 +87,8 @@ public class CommentController {
     ) {
         comment.setPostId(postId);
 
-        Long fromUserId = null;
-        if (token != null && token.startsWith("Bearer ")) {
-            token = token.replace("Bearer ", "");
-            fromUserId = jwtUtil.getUserIdFromToken(token);
+        Long fromUserId = jwtUtil.extractUserId(token);
+        if (fromUserId != null) {
             comment.setUserId(fromUserId);
             User fromUser = userMapper.selectById(fromUserId);
             if (fromUser != null) {
