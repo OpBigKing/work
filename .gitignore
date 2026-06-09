@@ -1,0 +1,29 @@
+# ===========================================
+# 校园论坛 UBar — Git 忽略规则 (根目录)
+# ===========================================
+
+# IDE / Editor
+.idea/
+.vs/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 前端 (myvue)
+myvue/node_modules/
+myvue/dist/
+myvue/*.local
+
+# 后端 (UBar)
+UBar/target/
+UBar/*.log
+
+# 环境变量 / 密钥 (敏感信息)
+.env
+.env.local
+*.pem

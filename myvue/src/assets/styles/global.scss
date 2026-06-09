@@ -1,0 +1,66 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background-color: #f0f2f5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+// 滚动条美化
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d9d9d9;
+  border-radius: 3px;
+
+  &:hover {
+    background: #bfbfbf;
+  }
+}
+
+// Element Plus 全局样式覆盖
+.el-card {
+  border: none !important;
+}
+
+.el-button--primary {
+  --el-button-bg-color: #1a7a3a;
+  --el-button-border-color: #1a7a3a;
+  --el-button-hover-bg-color: #2d8f4e;
+  --el-button-hover-border-color: #2d8f4e;
+  --el-button-active-bg-color: #166b32;
+  --el-button-active-border-color: #166b32;
+}
+
+.el-radio-button__inner:hover {
+  color: #1a7a3a !important;
+}
+
+.el-radio-button__original-radio:checked + .el-radio-button__inner {
+  background-color: #1a7a3a !important;
+  border-color: #1a7a3a !important;
+}
+
+// 响应式
+@media (max-width: 768px) {
+  .app-main {
+    padding: 0 12px !important;
+  }
+}
